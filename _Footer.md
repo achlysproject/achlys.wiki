@@ -1,1 +1,1 @@
-__> [@ikopest](ikopest.me)
+[ikopest.me](ikopest.me) | [@IKopest](https://twitter.com/IKopest)

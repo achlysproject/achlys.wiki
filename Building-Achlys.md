@@ -31,6 +31,11 @@ fe80::1%lo0     localhost
 
 ## Launching a test shell
 
+### Configuration
+If your `etc/hosts` file is set to resolve  your local hostname to its address, that address can be directly provided to Partisan in `config/test.config` so that booting into Achlys will immediately allow your application to have a working communication component. 
+
+[This line](https://github.com/achlysproject/achlys/blob/28c158e4b28a8b44f3333b3d023603ee72560c7f/config/test.config#L60) should be edited such that `peer_ip` matches your local IP address. In order to run multiple nodes on the same address, the `peer_port` parameter can be modified as well so that multiple instances of Partisan can run on the same host.
+
 Running a test shell can be done with the following command from the achlys root directory : 
 
 `$ make shell`
@@ -49,9 +54,9 @@ This will store the mean aggregates of temperature and pressure raw measurements
 A simple function can be created and passed to the task model in order to read the results that are currently available : 
 
 ```
-F = fun() -> S = lasp:query({<<"temperature">>, state_awset}), sets:to_list(S) end.
-Task = #{name => task1, targets => all, function => F}.
-achlys:bite(Task).
+> F = fun() -> S = lasp:query({<<"temperature">>, state_awset}), sets:to_list(S) end.
+> Task = achlys:declare(task1, all, permanent, F).
+> achlys:bite(Task).
 ```
 
 This will add the function in the set of distributed tasks. It can be retrieved using :

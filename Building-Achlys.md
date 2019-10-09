@@ -2,7 +2,7 @@
 
 Clone the Achlys repository using the following command : 
 
-`$ git clone https://github.com/Laymer/achlys.git && cd achlys && make`
+`$ git clone https://github.com/achlysproject/achlys.git && cd achlys && make`
 
 This should compile the framework and allow you to test it in a terminal.
 

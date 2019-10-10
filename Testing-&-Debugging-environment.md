@@ -15,3 +15,16 @@ At the time of writing, macOS Catalina (version `10.15`) has compatibility issue
 - [ASDF Erlang issue](https://github.com/asdf-vm/asdf-erlang/issues/116)
 
 ## Dependencies
+The `test` rebar profile declares the [grisp_emulation](https://github.com/grisp/grisp_emulation) layer as an additional dependency that allows running GRiSP applications locally for testing/debugging. The emulated driver modules should be configured in `config/test.config`, for example : 
+
+```
+{grisp , [
+    {drivers , [
+        {spi , grisp_emulation_spi_drv} ,
+        {gpio , grisp_emulation_gpio_drv} ,
+        {i2c , grisp_emulation_i2c_drv}
+    ]} ,
+    {devices , [
+        {spi1 , pmod_nav}
+]}
+```

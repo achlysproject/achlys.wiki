@@ -4,3 +4,14 @@ The following page provides instructions that are applicable for the `v0.3.0` pr
 
 **NOTE** : in case of any inconsistent behavior noticed after upgrading, users are welcome to open an issue describing such problem.
 
+# Local environment setup
+
+### ⚠️ **WARNING FOR macOS USERS** ⚠️ 
+At the time of writing, macOS Catalina (version `10.15`) has compatibility issues with Achlys and it is recommended to remain on macOS Mojave (version `10.14`) if possible. Currently, upgrading to macOS Catalina will automatically enable stack checking which enforces 8-byte stack alignment while a 16-byte alignment is expected. The cause of this issue seems to be that Xcode releases `11.0` now come with stack-checking on by default. Similar issues can be reproduced when running these versions of Xcode even on macOS Mojave, but only if the beta release is manually installed. This problem has been reported several times but is still not fixed and macOS users should be particularly careful when updating their development environment. See details below : 
+
+- [Erlang/OTP issue](https://github.com/erlang/otp/pull/2413)
+- [Apple Developer Forum](https://forums.developer.apple.com/thread/121887)
+- [MacOS and x86 32-bit architectures](https://blog.therealoracleatdelphi.com/2010/01/its-my-stack-frame-i-dont-care-about_14.html)
+- [ASDF Erlang issue](https://github.com/asdf-vm/asdf-erlang/issues/116)
+
+## Dependencies
